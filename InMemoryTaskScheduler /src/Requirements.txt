@@ -1,0 +1,86 @@
+Design and implement an in-memory task scheduler that allows clients
+ to schedule tasks for execution at a specified future time.
+
+Each task has a unique identifier, an execution time, and an action to perform.
+
+The system should allow clients to schedule tasks, cancel scheduled tasks, and query their status.
+
+You may ask clarifying questions before proceeding with your design.
+
+
+Task
+1: One time
+2: RECURRING
+3: strattime 
+necxtRun
+
+
+Task(one time or recurring, priority, status, start time, next run, interval,)
+Priority as well(CRITICAL,WARNING,INFO) 
+
+We can schedule tasks 
+
+
+Client 
+1: Submit task return task id 
+2: get status ->
+3: Cancel a task (cancellation of running task is not allowed ) 
+
+Task scheduler 
+Task schedule should pick the job and run
+will theere be limit to number of task that can run at time 
+Staus updates (CREATED, SCHEDULED, IN PROGrES , COMPLEtED ,FAILED )
+
+Requirements clarification
+Your question / assumption	Interviewer response
+One-time tasks?	Yes
+Recurring tasks?	Yes, fixed intervals
+Start time?	Yes, tasks may be scheduled for future execution
+nextRun?	Yes, the scheduler must determine when each task is next eligible
+Priority (CRITICAL, WARNING, INFO)?	Yes, support all three
+Submit task → task ID?	Yes
+Get task status?	Yes
+Cancel task?	Yes. Running tasks cannot be cancelled
+Concurrent execution limit?	For this exercise, execute one task at a time. No multithreading is required
+Task statuses?	CREATED, SCHEDULED, IN_PROGRESS, COMPLETED, FAILED, CANCELLED
+
+Additional clarifications you haven't covered yet
+These are worth addressing before implementation:
+1. Recurring tasks: If a recurring task fails, should future executions continue?
+2. Priority: If multiple tasks are eligible at the same time, should higher-priority tasks execute first?
+3. Cancellation: What should happen when a recurring task is cancelled between executions?
+4. Missed executions: If the scheduler is delayed, should it catch up on every missed recurrence or skip missed occurrences?
+I'll leave these decisions to you to clarify rather than introduce assumptions.
+
+Status 
+CREATED, SCHEDULED, IN_PROGRESS, COMPLETED, FAILED, CANCELLED
+
+TASKTYPE - ONE TIME and RECURRING
+
+TASK
+id
+startime
+tasktype
+status
+nextrun
+interval
+priority
+idempotency key
+
+Taskservice 
+TaskService( int capacity)
+addTask()-> return id of task
+getTaskSAtatus() -> return tasks 
+cancelTask
+
+TaskExecutor
+submitTask
+scheduleTask
+
+
+
+
+
+
+
+

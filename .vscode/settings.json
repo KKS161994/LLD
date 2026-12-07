@@ -1,0 +1,27 @@
+{
+    // Every top-level folder is its own package: <FolderName>/Solution.java -> package <FolderName>;
+    "java.project.sourcePaths": ["."],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": ["lib/**/*.jar"],
+
+    // Pin the JDK used to compile/run (Amazon Corretto 20)
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-20",
+            "path": "/Users/kartikeykumarsrivastava/Library/Java/JavaVirtualMachines/corretto-20.0.2.1/Contents/Home",
+            "default": true
+        }
+    ],
+    "java.configuration.updateBuildConfiguration": "automatic",
+
+    // Run from repo root so package-qualified mains resolve
+    "java.debug.settings.console": "integratedTerminal",
+    "terminal.integrated.env.osx": {
+        "JAVA_HOME": "/Users/kartikeykumarsrivastava/Library/Java/JavaVirtualMachines/corretto-20.0.2.1/Contents/Home"
+    },
+
+    "files.exclude": {
+        "**/bin": true,
+        "**/.DS_Store": true
+    }
+}
